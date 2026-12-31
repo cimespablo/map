@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12343b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reparto">
+<title>Reparto · Distribuidora Rodríguez</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="mapa"></div>
+<header>
+  <input id="buscar" type="search" placeholder="Buscar calle, altura o nombre" autocomplete="off">
+  <div id="resultados"></div>
+  <nav id="dias" aria-label="Filtrar por día"></nav>
+</header>
+<div id="mira" hidden>✛</div>
+<div id="estado" role="status"></div>
+<button id="centrar" class="fab" aria-label="Ir a mi ubicación">◎</button>
+<div id="menu" hidden>
+  <button id="agregar">Agregar Cliente</button>
+  <button id="elegir">Elegir punto en el mapa</button>
+  <button id="salir">Cerrar sesión</button>
+</div>
+<button id="mas" class="fab" aria-label="Más opciones" aria-expanded="false">+</button>
+<div id="barra" hidden><button id="cancelarPunto">Cancelar</button><button id="confirmar">Confirmar punto</button></div>
+<dialog id="hoja"><form id="form" method="dialog">
+  <p id="coords"></p>
+  <label>Día de reparto<select name="dia" required></select></label>
+  <label>Dirección<input name="direccion" maxlength="200"></label>
+  <label>Nombre (opcional)<input name="nombre" maxlength="120"></label>
+  <label>Teléfono (opcional, con código de área, sin 0 ni 15)<input name="telefono" type="tel" maxlength="40"></label>
+  <button>Guardar cliente</button>
+  <button type="button" id="mover">Mover pin</button>
+  <button type="button" id="cancelar">Cancelar</button>
+</form></dialog>
+<dialog id="login"><form id="formLogin">
+  <h2>Distribuidora Rodríguez</h2>
+  <p id="errorLogin" role="alert"></p>
+  <label>Clave<input name="clave" type="password" required autocomplete="current-password"></label>
+  <button>Entrar</button>
+  <button type="button" id="sinConexion">Seguir sin sincronizar</button>
+</form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
